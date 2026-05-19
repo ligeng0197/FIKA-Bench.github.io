@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FIKA-Bench</title>
+    <meta
+      name="description"
+      content="FIKA-Bench evaluates fine-grained knowledge acquisition with leakage-aware, evidence-grounded public and real-life samples."
+    >
+    <link rel="stylesheet" href="assets/styles.css?v=20260519-hero-icons-1">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="FIKA-Bench home">FIKA-Bench</a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#task">Task</a>
+        <a href="#results">Results</a>
+        <a href="#dataset">Dataset</a>
+        <a href="#citation">Citation</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-label="FIKA-Bench project hero">
+        <div class="hero-scrim"></div>
+        <div class="hero-inner">
+          <p class="eyebrow">Fine-grained knowledge acquisition benchmark</p>
+          <h1>FIKA-Bench</h1>
+          <p class="subtitle">
+            From fine-grained recognition to evidence-grounded knowledge acquisition.
+          </p>
+          <p class="hero-copy">
+            FIKA-Bench asks multimodal models and agents to identify unfamiliar
+            fine-grained targets by searching, verifying, and using external evidence,
+            rather than relying on memorized benchmark labels.
+          </p>
+          <div class="hero-actions" aria-label="Project links">
+            <a class="button primary" href="https://arxiv.org/abs/2605.13193">
+              <img class="button-icon" src="assets/logos/arxiv_icon.svg" alt="" aria-hidden="true">
+              <span>Paper</span>
+            </a>
+            <a class="button" href="https://huggingface.co/datasets/oking0197/FIKA-Bench/tree/main">
+              <img class="button-icon" src="assets/logos/huggingface_icon.svg" alt="" aria-hidden="true">
+              <span>Dataset</span>
+            </a>
+            <a class="button" href="https://github.com/ligeng0197/FIKA-Bench">
+              <img class="button-icon" src="assets/logos/github_icon.svg" alt="" aria-hidden="true">
+              <span>Code</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats-strip" aria-label="Benchmark statistics">
+        <div class="stat">
+          <span class="stat-value">311</span>
+          <span class="stat-label">Samples</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">4</span>
+          <span class="stat-label">Domains</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">17</span>
+          <span class="stat-label">Subcategories</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">228</span>
+          <span class="stat-label">Fine-grained answers</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">100%</span>
+          <span class="stat-label">Evidence coverage</span>
+        </div>
+      </section>
+
+      <section id="task" class="section task-section">
+        <div class="section-heading centered-heading">
+          <p class="section-kicker">Case Studies</p>
+          <h2>Recognition v.s. knowledge acquisition.</h2>
+        </div>
+
+        <figure class="task-visual">
+          <div id="caseTabs" class="case-tabs" role="tablist" aria-label="FIKA-Bench case categories"></div>
+          <div id="caseBoard" class="case-board-mount" aria-live="polite"></div>
+          <figcaption>
+            Four real FIKA-Bench cases, one from each broad domain. The closed-set
+            model is compressed to its visual-only failure, while the agent view
+            highlights retrieved result thumbnails, fetched URLs, page evidence,
+            and the verified answer.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="results" class="section results-section">
+        <div class="section-heading centered-heading">
+          <p class="section-kicker">Results</p>
+          <h2>Fine-grained knowledge acquisition remains challenging.</h2>
+        </div>
+
+        <div class="leaderboard-visual">
+          <article class="chart-panel" aria-label="Overall strict accuracy bar chart">
+            <div class="chart-panel-head">
+              <h3>Overall Model Accuracy</h3>
+              <p>Strict accuracy (%), sorted from highest to lowest.</p>
+            </div>
+            <div class="accuracy-chart-scroller">
+              <div class="accuracy-chart">
+                <div class="chart-axis" aria-hidden="true">
+                  <span>30</span>
+                  <span>20</span>
+                  <span>10</span>
+                  <span>0</span>
+                </div>
+                <div class="chart-plot">
+                  <i class="chart-line line-30"></i>
+                  <i class="chart-line line-20"></i>
+                  <i class="chart-line line-10"></i>
+                  <i class="chart-line line-0"></i>
+                  <div class="bar-list">
+                    <article class="chart-bar bar-open is-best" style="--bar-height: 83.7%" data-full-name="Kimi-K2.6" title="Kimi-K2.6">
+                      <span class="bar-value">25.1</span><div class="bar-column"><span></span></div><strong>Kimi-K2.6</strong><em>Open</em>
+                    </article>
+                    <article class="chart-bar bar-closed" style="--bar-height: 68.7%" data-full-name="Gemini-3.1-Flash-Lite" title="Gemini-3.1-Flash-Lite">
+                      <span class="bar-value">20.6</span><div class="bar-column"><span></span></div><strong>Gemini-3.1</strong><em>Closed</em>
+                    </article>
+                    <article class="chart-bar bar-agent" style="--bar-height: 63.3%" data-full-name="OpenClaw + Qwen3.5-397B-A17B" title="OpenClaw + Qwen3.5-397B-A17B">
+                      <span class="bar-value">19.0</span><div class="bar-column"><span></span></div><strong>OpenClaw Qwen3.5</strong><em>Agent</em>
+                    </article>
+                    <article class="chart-bar bar-open" style="--bar-height: 61.0%" data-full-name="Qwen3.5-397B-A17B" title="Qwen3.5-397B-A17B">
+                      <span class="bar-value">18.3</span><div class="bar-column"><span></span></div><strong>Qwen3.5-397B</strong><em>Open</em>
+                    </article>
+                    <article class="chart-bar bar-closed" style="--bar-height: 58.0%" data-full-name="GPT-5-mini" title="GPT-5-mini">
+                      <span class="bar-value">17.4</span><div class="bar-column"><span></span></div><strong>GPT-5-mini</strong><em>Closed</em>
+                    </article>
+                    <article class="chart-bar bar-closed" style="--bar-height: 52.7%" data-full-name="GLM-5V-Turbo" title="GLM-5V-Turbo">
+                      <span class="bar-value">15.8</span><div class="bar-column"><span></span></div><strong>GLM-5V-Turbo</strong><em>Closed</em>
+                    </article>
+                    <article class="chart-bar bar-open" style="--bar-height: 49.3%" data-full-name="Qwen3-VL-235B-A22B" title="Qwen3-VL-235B-A22B">
+                      <span class="bar-value">14.8</span><div class="bar-column"><span></span></div><strong>Qwen3-VL-235B</strong><em>Open</em>
+                    </article>
+                    <article class="chart-bar bar-agent" style="--bar-height: 46.0%" data-full-name="OpenClaw + Qwen3-VL-8B" title="OpenClaw + Qwen3-VL-8B">
+                      <span class="bar-value">13.8</span><div class="bar-column"><span></span></div><strong>OpenClaw Qwen3-VL</strong><em>Agent</em>
+                    </article>
+                    <article class="chart-bar bar-agent" style="--bar-height: 41.7%" data-full-name="OpenClaw + MiniMax-M2.7/Qwen3-VL-8B" title="OpenClaw + MiniMax-M2.7/Qwen3-VL-8B">
+                      <span class="bar-value">12.5</span><div class="bar-column"><span></span></div><strong>OpenClaw MiniMax</strong><em>Agent</em>
+                    </article>
+                    <article class="chart-bar bar-fine" style="--bar-height: 38.7%" data-full-name="Fine-R1-7B" title="Fine-R1-7B">
+                      <span class="bar-value">11.6</span><div class="bar-column"><span></span></div><strong>Fine-R1-7B</strong><em>Fine</em>
+                    </article>
+                    <article class="chart-bar bar-agent" style="--bar-height: 34.3%" data-full-name="OpenCode + MiniMax-M2.7/Qwen3-VL-8B" title="OpenCode + MiniMax-M2.7/Qwen3-VL-8B">
+                      <span class="bar-value">10.3</span><div class="bar-column"><span></span></div><strong>OpenCode MiniMax</strong><em>Agent</em>
+                    </article>
+                    <article class="chart-bar bar-open" style="--bar-height: 31.0%" data-full-name="Qwen3.5-9B" title="Qwen3.5-9B">
+                      <span class="bar-value">9.3</span><div class="bar-column"><span></span></div><strong>Qwen3.5-9B</strong><em>Open</em>
+                    </article>
+                    <article class="chart-bar bar-open" style="--bar-height: 30.0%" data-full-name="Qwen3-VL-8B" title="Qwen3-VL-8B">
+                      <span class="bar-value">9.0</span><div class="bar-column"><span></span></div><strong>Qwen3-VL-8B</strong><em>Open</em>
+                    </article>
+                    <article class="chart-bar bar-agent" style="--bar-height: 28.0%" data-full-name="OpenCode + Qwen3-VL-8B" title="OpenCode + Qwen3-VL-8B">
+                      <span class="bar-value">8.4</span><div class="bar-column"><span></span></div><strong>OpenCode Qwen3-VL</strong><em>Agent</em>
+                    </article>
+                    <article class="chart-bar bar-fine" style="--bar-height: 22.7%" data-full-name="VisualRFT-7B" title="VisualRFT-7B">
+                      <span class="bar-value">6.8</span><div class="bar-column"><span></span></div><strong>VisualRFT-7B</strong><em>Fine</em>
+                    </article>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="chart-legend" aria-label="Model type legend">
+              <span><i class="legend-open"></i>Open-source</span>
+              <span><i class="legend-closed"></i>Closed-source</span>
+              <span><i class="legend-agent"></i>Agent</span>
+              <span><i class="legend-fine"></i>Fine-grained</span>
+            </div>
+            <div id="chartTooltip" class="chart-tooltip" role="tooltip" aria-hidden="true"></div>
+          </article>
+
+          <article class="leaderboard-panel" aria-label="Complete strict accuracy leaderboard">
+            <div class="leaderboard-table-wrap">
+              <table class="leaderboard-table">
+                <thead>
+                  <tr>
+                    <th rowspan="2">Rank</th>
+                    <th rowspan="2">System</th>
+                    <th rowspan="2">Type</th>
+                    <th colspan="5">Public</th>
+                    <th colspan="5">Real-Life</th>
+                    <th rowspan="2">Overall</th>
+                  </tr>
+                  <tr>
+                    <th>Prod.</th><th>Nat.</th><th>Trans.</th><th>Cult.</th><th>Avg.</th>
+                    <th>Prod.</th><th>Nat.</th><th>Trans.</th><th>Cult.</th><th>Avg.</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="rank-one"><td>1</td><td>Kimi-K2.6</td><td>Open</td><td>0.0</td><td>26.0</td><td>44.6</td><td>6.5</td><td>21.5</td><td>23.1</td><td>40.9</td><td>33.3</td><td>32.3</td><td>31.0</td><td>25.1</td></tr>
+                  <tr><td>2</td><td>Gemini-3.1-Flash-Lite</td><td>Closed</td><td>3.7</td><td>20.0</td><td>37.5</td><td>1.6</td><td>16.9</td><td>25.6</td><td>36.4</td><td>29.2</td><td>19.4</td><td>26.7</td><td>20.6</td></tr>
+                  <tr><td>3</td><td>OpenClaw + Qwen3.5-397B-A17B</td><td>Agent</td><td>7.4</td><td>16.0</td><td>25.0</td><td>3.2</td><td>13.3</td><td>23.1</td><td>40.9</td><td>33.3</td><td>22.6</td><td>28.4</td><td>19.0</td></tr>
+                  <tr><td>4</td><td>Qwen3.5-397B-A17B</td><td>Open</td><td>11.1</td><td>12.0</td><td>28.6</td><td>3.2</td><td>13.8</td><td>20.5</td><td>31.8</td><td>33.3</td><td>22.6</td><td>25.9</td><td>18.3</td></tr>
+                  <tr><td>5</td><td>GPT-5-mini</td><td>Closed</td><td>3.7</td><td>12.0</td><td>41.1</td><td>0.0</td><td>15.4</td><td>15.4</td><td>45.5</td><td>25.0</td><td>6.5</td><td>20.7</td><td>17.4</td></tr>
+                  <tr><td>6</td><td>GLM-5V-Turbo</td><td>Closed</td><td>3.7</td><td>16.0</td><td>23.2</td><td>4.8</td><td>12.8</td><td>10.3</td><td>40.9</td><td>33.3</td><td>9.7</td><td>20.7</td><td>15.8</td></tr>
+                  <tr><td>7</td><td>Qwen3-VL-235B-A22B</td><td>Open</td><td>11.1</td><td>10.0</td><td>25.0</td><td>0.0</td><td>11.3</td><td>12.8</td><td>31.8</td><td>20.8</td><td>22.6</td><td>20.7</td><td>14.8</td></tr>
+                  <tr><td>8</td><td>OpenClaw + Qwen3-VL-8B</td><td>Agent</td><td>0.0</td><td>4.0</td><td>25.0</td><td>0.0</td><td>8.2</td><td>20.5</td><td>40.9</td><td>16.7</td><td>19.4</td><td>23.3</td><td>13.8</td></tr>
+                  <tr><td>9</td><td>OpenClaw + MiniMax-M2.7/Qwen3-VL-8B</td><td>Agent</td><td>0.0</td><td>6.0</td><td>21.4</td><td>0.0</td><td>7.7</td><td>17.9</td><td>27.3</td><td>25.0</td><td>16.1</td><td>20.7</td><td>12.5</td></tr>
+                  <tr><td>10</td><td>Fine-R1-7B</td><td>Fine</td><td>3.7</td><td>14.0</td><td>21.4</td><td>3.2</td><td>11.3</td><td>7.7</td><td>18.2</td><td>16.7</td><td>9.7</td><td>12.1</td><td>11.6</td></tr>
+                  <tr><td>11</td><td>OpenCode + MiniMax-M2.7/Qwen3-VL-8B</td><td>Agent</td><td>0.0</td><td>12.0</td><td>16.1</td><td>0.0</td><td>7.7</td><td>7.7</td><td>27.3</td><td>20.8</td><td>9.7</td><td>14.7</td><td>10.3</td></tr>
+                  <tr><td>12</td><td>Qwen3.5-9B</td><td>Open</td><td>0.0</td><td>2.0</td><td>17.9</td><td>0.0</td><td>5.6</td><td>7.7</td><td>45.5</td><td>12.5</td><td>6.5</td><td>15.5</td><td>9.3</td></tr>
+                  <tr><td>13</td><td>Qwen3-VL-8B</td><td>Open</td><td>0.0</td><td>6.0</td><td>17.9</td><td>0.0</td><td>6.7</td><td>7.7</td><td>27.3</td><td>12.5</td><td>9.7</td><td>12.9</td><td>9.0</td></tr>
+                  <tr><td>14</td><td>OpenCode + Qwen3-VL-8B</td><td>Agent</td><td>3.7</td><td>4.0</td><td>19.6</td><td>1.6</td><td>7.7</td><td>5.1</td><td>22.7</td><td>16.7</td><td>0.0</td><td>9.5</td><td>8.4</td></tr>
+                  <tr><td>15</td><td>VisualRFT-7B</td><td>Fine</td><td>3.7</td><td>8.0</td><td>17.9</td><td>0.0</td><td>7.7</td><td>5.1</td><td>4.5</td><td>4.2</td><td>6.5</td><td>5.2</td><td>6.8</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <div class="comparison-band">
+          <div>
+            <h3>What makes FIKA-Bench different?</h3>
+            <p>
+              It combines visual input, fine-grained labels, external tools, and a
+              leakage-aware closed-book filter. This targets active knowledge
+              acquisition rather than static fine-grained classification alone.
+            </p>
+          </div>
+          <a class="button compact" href="https://arxiv.org/abs/2605.13193">Read the paper</a>
+        </div>
+      </section>
+
+      <section id="dataset" class="section dataset-section">
+        <div class="section-heading centered-heading">
+          <p class="section-kicker">Dataset</p>
+          <h2>Evidence-grounded samples across 4 fine-grained domains.</h2>
+        </div>
+
+        <div class="dataset-grid">
+          <article class="info-panel">
+            <h3>Source split</h3>
+            <dl class="metric-list">
+              <div>
+                <dt>Public datasets</dt>
+                <dd>195 / 62.70%</dd>
+              </div>
+              <div>
+                <dt>Real-life collection</dt>
+                <dd>116 / 37.30%</dd>
+              </div>
+              <div>
+                <dt>Languages</dt>
+                <dd>English and Chinese</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="info-panel">
+            <h3>Leakage-aware curation</h3>
+            <ol class="process-list">
+              <li>Filter memorized cases with closed-book model checks.</li>
+              <li>Audit reverse-image-search leakage for public-source images.</li>
+              <li>Keep only samples with verified evidence for the final answer.</li>
+            </ol>
+          </article>
+
+          <article class="info-panel">
+            <h3>Evidence sources</h3>
+            <dl class="metric-list">
+              <div>
+                <dt>Evidence URLs</dt>
+                <dd>319</dd>
+              </div>
+              <div>
+                <dt>Unique domains</dt>
+                <dd>120</dd>
+              </div>
+              <div>
+                <dt>Average URLs / sample</dt>
+                <dd>1.03</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+
+        <div class="taxonomy-panel" aria-label="Interactive FIKA-Bench taxonomy">
+          <div class="taxonomy-chart-wrap">
+            <svg
+              id="taxonomyChart"
+              class="taxonomy-chart"
+              viewBox="0 0 640 640"
+              role="group"
+              aria-labelledby="taxonomyTitle taxonomyDesc"
+            >
+              <title id="taxonomyTitle">FIKA-Bench taxonomy distribution</title>
+              <desc id="taxonomyDesc">
+                Interactive circular chart showing four broad domains and seventeen subcategories.
+              </desc>
+              <g id="taxonomySegments"></g>
+              <circle class="taxonomy-core" cx="320" cy="320" r="86"></circle>
+              <text class="taxonomy-core-number" x="320" y="306" text-anchor="middle">311</text>
+              <text class="taxonomy-core-label" x="320" y="338" text-anchor="middle">samples</text>
+            </svg>
+          </div>
+          <aside class="taxonomy-details" aria-live="polite">
+            <p class="section-kicker">Taxonomy</p>
+            <h3 id="taxonomyName">Culture / 文化</h3>
+            <p id="taxonomySummary">
+              93 samples across Artifact, Landmark, Venue, and Character.
+            </p>
+            <div class="taxonomy-total">
+              <span id="taxonomyCount">93</span>
+              <span id="taxonomyShare">29.90% of the benchmark</span>
+            </div>
+            <div id="taxonomySubcats" class="subcat-list"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="citation" class="section citation-section">
+        <div class="section-heading">
+          <p class="section-kicker">Citation</p>
+        </div>
+        <pre><code>@misc{li2026fikabenchfinegrainedrecognitionfinegrained,
+  title={FIKA-Bench: From Fine-grained Recognition to Fine-Grained Knowledge Acquisition},
+  author={Geng Li and Yuxin Peng},
+  year={2026},
+  eprint={2605.13193},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2605.13193}
+}</code></pre>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>FIKA-Bench</span>
+      <a href="https://arxiv.org/abs/2605.13193">Paper</a>
+      <a href="https://huggingface.co/datasets/oking0197/FIKA-Bench/tree/main">Dataset</a>
+      <a href="https://github.com/ligeng0197/FIKA-Bench">Code</a>
+    </footer>
+    <script src="assets/cases.js?v=20260519-loop-flow-1"></script>
+    <script src="assets/taxonomy.js?v=20260518-taxonomy-labels"></script>
+    <script src="assets/results.js?v=20260519-polish-1"></script>
+  </body>
+</html>
